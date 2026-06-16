@@ -1,0 +1,36 @@
+python scripts\quality_labels.py `
+  --compile-db build\llvm-test-suite\compile_commands.json `
+  --graph-dir data\labelled_graphs `
+  --out-dir data\quality_graphs_full `
+  --clang C:\msys64\ucrt64\bin\clang.exe `
+  --opt C:\msys64\ucrt64\bin\opt.exe `
+  --mode object `
+  --size-lambda 0.5 `
+  --min-benefit 1.0 `
+  --limit-edges-per-graph 20
+
+- get graphs
+
+python scripts\make_splits.py `
+  --graph-dir data\quality_graphs_full `
+  --train 0.8 `
+  --val 0.1 `
+  --seed 42
+
+- splits
+
+python -m inliner_gnn.train --config configs\gat_quality.yaml
+
+- train
+
+python scripts\model_guided_benchmark.py `
+  --compile-db build\llvm-test-suite\compile_commands.json `
+  --graph-dir data\quality_graphs_full `
+  --checkpoint runs\gat_quality\best.pt `
+  --config configs\gat_quality.yaml `
+  --out-dir runs\model_guided_full `
+  --clang C:\msys64\ucrt64\bin\clang.exe `
+  --mode object `
+  --threshold 0.8
+
+- benchmark 

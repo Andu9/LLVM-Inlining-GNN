@@ -1,0 +1,10 @@
+data_dir: data/quality_graphs_permissive
+run_dir: runs/gat_quality_permissive
+model_type: GAT
+hidden: 64
+heads: 4
+dropout: 0.2
+batch_size: 8
+lr: 0.001
+weight_decay: 0.0001
+epochs: 30

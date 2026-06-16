@@ -1,0 +1,52 @@
+@'
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+
+# Build folders
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+
+# Generated datasets and graphs
+data/
+
+# Training and benchmark outputs
+runs/
+thesis_results/
+thesis_example_pr39501/
+*.jsonl
+*.pt
+*.pth
+*.ckpt
+*.log
+
+# LLVM / compiler artifacts
+*.o
+*.obj
+*.ll
+*.bc
+*.s
+*.exe
+*.out
+compile_commands.json
+
+# LLVM pass build artifacts
+pass/build/
+pass/cmake-build-*/
+pass/**/*.dll
+pass/**/*.so
+pass/**/*.dylib
+pass/**/*.lib
+pass/**/*.exp
+pass/**/*.obj
+pass/**/*.o
+pass/**/*.dll.a
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+'@ | Set-Content .gitignore -Encoding UTF8
